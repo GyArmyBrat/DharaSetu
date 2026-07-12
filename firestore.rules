@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // DharaSetu: Public Land Registry & Decentralized Consensus Ledger
+    match /land_records/{recordId} {
+      allow read, write: if true;
+    }
+
+    match /ledger_blocks/{blockIndex} {
+      allow read, write: if true;
+    }
+
+    match /transfer_requests/{requestId} {
+      allow read, write: if true;
+    }
+
+    match /court_litigations/{litigationId} {
+      allow read, write: if true;
+    }
+
+    match /complaints/{complaintId} {
+      allow read, write: if true;
+    }
+
+    match /locker_documents/{documentId} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "DharaSetu",
+  "description": "A blockchain-style smart land registry and property governance prototype for Indian states.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

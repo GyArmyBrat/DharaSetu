@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DharaSetu — Blockchain Smart Land Registry & Property Governance</title>
+    
+    <!-- Google Fonts for Editorial Serif and Clean Technical Mono & Sans UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet GIS Maps CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <style>
+      /* Correct leaflet icon sizing and styling inside dark portal */
+      .leaflet-container {
+        font-family: 'Inter', sans-serif;
+        background-color: #141415 !important;
+      }
+      .leaflet-bar a {
+        background-color: #1c1c1e !important;
+        color: #f1f1f1 !important;
+        border-color: #2a2a2a !important;
+      }
+      .leaflet-bar a:hover {
+        background-color: #2a2a2a !important;
+        color: #c5a059 !important;
+      }
+    </style>
+  </head>
+  <body class="bg-[#0A0A0B] text-[#E5E5E5]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

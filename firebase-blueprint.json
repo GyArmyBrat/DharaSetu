@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "LandRecord": {
+      "title": "LandRecord",
+      "description": "Details of a land record / parcel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "khasraNo": { "type": "string" },
+        "khataNo": { "type": "string" },
+        "areaSqMtr": { "type": "number" },
+        "ownerName": { "type": "string" },
+        "ownerAadhaar": { "type": "string" },
+        "ownerAadhaarHash": { "type": "string" },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "village": { "type": "string" },
+        "status": { "type": "string", "enum": ["VERIFIED", "MUTATION_PENDING", "DISPUTED", "LOCKED"] },
+        "blockchainHash": { "type": "string" },
+        "lastUpdated": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" }
+      },
+      "required": ["id", "khasraNo", "khataNo", "areaSqMtr", "ownerName", "ownerAadhaar", "ownerAadhaarHash", "state", "district", "village", "status", "blockchainHash", "lastUpdated", "latitude", "longitude"]
+    },
+    "LedgerBlock": {
+      "title": "LedgerBlock",
+      "description": "A block in the land registry blockchain",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "previousHash": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "khasraNo": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "buyerAadhaar": { "type": "string" },
+        "stampDuty": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "hash": { "type": "string" },
+        "remarks": { "type": "string" }
+      },
+      "required": ["index", "previousHash", "timestamp", "transactionId", "propertyId", "khasraNo", "sellerName", "buyerName", "buyerAadhaar", "stampDuty", "salePrice", "hash"]
+    },
+    "TransferRequest": {
+      "title": "TransferRequest",
+      "description": "A request to transfer land ownership",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string" },
+        "khasraNo": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerAadhaar": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "buyerAadhaar": { "type": "string" },
+        "salePrice": { "type": "number" },
+        "stampDuty": { "type": "number" },
+        "documentName": { "type": "string" },
+        "documentIpfsHash": { "type": "string" },
+        "documentVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PENDING_DOCUMENT_VERIFICATION", "PENDING_OTP_ESIGN", "PENDING_OFFICER_APPROVAL", "APPROVED", "REJECTED"] },
+        "rejectionReason": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "otpCode": { "type": "string" },
+        "isOtpVerified": { "type": "boolean" }
+      },
+      "required": ["id", "propertyId", "khasraNo", "sellerName", "sellerAadhaar", "buyerName", "buyerAadhaar", "salePrice", "stampDuty", "documentName", "documentIpfsHash", "documentVerified", "status", "timestamp"]
+    },
+    "CourtLitigation": {
+      "title": "CourtLitigation",
+      "description": "Details of a court litigation stay",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string" },
+        "khasraNo": { "type": "string" },
+        "caseNo": { "type": "string" },
+        "forum": { "type": "string" },
+        "plaintiff": { "type": "string" },
+        "defendant": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "RESOLVED"] },
+        "dateFiled": { "type": "string" }
+      },
+      "required": ["id", "propertyId", "khasraNo", "caseNo", "forum", "plaintiff", "defendant", "description", "status", "dateFiled"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "A land dispute complaint",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string" },
+        "complainantName": { "type": "string" },
+        "complainantAadhaar": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "INVESTIGATING", "RESOLVED"] },
+        "officerRemarks": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "complainantName", "complainantAadhaar", "category", "description", "status", "timestamp"]
+    },
+    "LockerDocument": {
+      "title": "LockerDocument",
+      "description": "A document stored in the decentralized locker",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "ipfsHash": { "type": "string" },
+        "sizeKb": { "type": "number" },
+        "dateUploaded": { "type": "string" }
+      },
+      "required": ["id", "propertyId", "title", "category", "ipfsHash", "sizeKb", "dateUploaded"]
+    }
+  },
+  "firestore": {
+    "land_records/{id}": {
+      "schema": "LandRecord",
+      "description": "Collection of land parcels"
+    },
+    "ledger_blocks/{index}": {
+      "schema": "LedgerBlock",
+      "description": "Decentralized consensus blocks"
+    },
+    "transfer_requests/{id}": {
+      "schema": "TransferRequest",
+      "description": "Transfer and mutation request flows"
+    },
+    "court_litigations/{id}": {
+      "schema": "CourtLitigation",
+      "description": "Stay orders and litigation logs"
+    },
+    "complaints/{id}": {
+      "schema": "Complaint",
+      "description": "Citizen grievance complaints"
+    },
+    "locker_documents/{id}": {
+      "schema": "LockerDocument",
+      "description": "Secure files stored on decentralized nodes"
+    }
+  }
+}
